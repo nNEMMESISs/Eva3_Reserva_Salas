@@ -1,0 +1,27 @@
+{% extends 'reservas/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                Confirmar Reserva: {{ sala.nombre }}
+            </div>
+            <div class="card-body">
+                <p>La reserva tendrá una duración máxima de <strong>2 horas</strong>.</p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label>Ingrese su RUT:</label>
+                        {{ form.rut_estudiante }}
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
